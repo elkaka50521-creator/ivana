@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Ivana</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="موقع حب وعيد ميلاد مهدى لإيفانا في تاريخ 12/12، فيه صفحات متنقلة مع كلمة بحبك وقلوب متساقطة في الخلفية، وقلب مخبي في كل صفحة تسحبيه فيطلعلك بحبك وقلب كبير، وتصميم غامق وردي-ذهبي فاخر يجمع الحب وعيد الميلاد.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#140a1a; --bg2:#2b1134; --bg3:#3a1240;
+  --card:#2a153099; --card-border:#ffffff22;
+  --text:#f7e9f4; --muted:#d9b8d4;
+  --accent:#ff6fa5; --accent2:#c86fff; --gold:#ffd27a;
+  color-scheme: dark;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  font-family:'Cairo',sans-serif; color:var(--text); min-height:100%; overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  background:linear-gradient(160deg,var(--bg),var(--bg2) 55%,var(--bg3));
+  background-attachment:fixed;
+  position:relative;
+}
+
+/* decorative blurred blobs */
+.blob{position:fixed; border-radius:50%; filter:blur(90px); z-index:0; opacity:.45; pointer-events:none;}
+.blob1{width:340px; height:340px; background:var(--accent); top:-80px; right:-80px; animation:drift 14s ease-in-out infinite;}
+.blob2{width:380px; height:380px; background:var(--accent2); bottom:-120px; left:-100px; animation:drift 18s ease-in-out infinite reverse;}
+.blob3{width:260px; height:260px; background:var(--gold); top:40%; left:50%; opacity:.18; animation:drift 22s ease-in-out infinite;}
+@keyframes drift{0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,-25px);}}
+
+#hearts{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.heart{position:absolute; bottom:-10%; color:var(--accent); opacity:.5; filter:drop-shadow(0 0 6px var(--accent2));
+  animation:float linear infinite;}
+@keyframes float{ to{ transform:translateY(-120vh) rotate(360deg); opacity:0; } }
+
+nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:10; display:flex; gap:6px;
+  justify-content:center; flex-wrap:wrap; padding:14px 10px; background:#140a1acc;
+  backdrop-filter:blur(10px); border-bottom:1px solid #ffffff14;}
+nav a{color:var(--muted); text-decoration:none; font-weight:600; font-size:13.5px;
+  padding:8px 16px; border-radius:20px; transition:.25s; border:1px solid #ffffff14;}
+nav a.active, nav a:hover{color:#1a0f1f; background:linear-gradient(90deg,var(--gold),var(--accent)); border-color:transparent; box-shadow:0 4px 18px #ff6fa555;}
+
+.progress{display:flex; justify-content:center; gap:8px; padding:16px 0 4px; position:relative; z-index:1;}
+.progress span{width:8px; height:8px; border-radius:50%; background:#ffffff33; transition:.3s;}
+.progress span.active{background:linear-gradient(90deg,var(--accent),var(--gold)); width:24px; border-radius:6px;}
+
+main{position:relative; z-index:1; max-width:780px; margin:0 auto; padding:10px 20px 100px;}
+.page{display:none;}
+.page.active{display:block; animation:slideIn .55s cubic-bezier(.22,1,.36,1);}
+@keyframes slideIn{from{opacity:0; transform:translateX(24px) scale(.98);} to{opacity:1; transform:translateX(0) scale(1);}}
+
+h1.title{font-family:'Great Vibes',cursive; font-size:min(15vw,76px); text-align:center; line-height:1.1;
+  background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 18px #c86fff55); margin-bottom:6px;}
+.subtitle{text-align:center; color:var(--muted); font-size:15.5px; margin-bottom:30px; letter-spacing:.3px;}
+
+.card{background:var(--card); border:1px solid var(--card-border); border-radius:22px; padding:30px 26px;
+  margin-bottom:18px; box-shadow:0 14px 40px #00000066, inset 0 1px 0 #ffffff1a;
+  backdrop-filter:blur(14px); position:relative; overflow:hidden;}
+.card::before{content:""; position:absolute; inset:0; border-radius:22px; padding:1px;
+  background:linear-gradient(135deg,#ffffff33,transparent 40%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;}
+
+.heart-icon{display:block; text-align:center; font-size:48px; margin:6px 0 22px; color:var(--accent);
+  filter:drop-shadow(0 0 14px var(--accent)); animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.18);}}
+
+.timeline{border-right:3px solid; border-image:linear-gradient(var(--accent),var(--accent2)) 1;
+  padding-right:22px; display:flex; flex-direction:column; gap:24px;}
+.timeline .step{position:relative;}
+.timeline .step::before{content:"♥"; position:absolute; right:-32px; top:-2px; color:var(--gold); font-size:18px;
+  filter:drop-shadow(0 0 6px var(--gold));}
+.timeline .step h3{color:var(--gold); font-size:17.5px; margin-bottom:5px;}
+.timeline .step p{color:var(--muted); line-height:1.85; font-size:15px;}
+
+.reasons-intro{text-align:center; color:var(--gold); font-family:'Great Vibes',cursive; font-size:30px; margin-bottom:20px; filter:drop-shadow(0 0 10px #ffd27a66);}
+.reasons{display:grid; gap:16px;}
+.reason{position:relative; display:flex; align-items:flex-start; gap:14px;
+  background:linear-gradient(135deg,#ffffff1a,#ffffff06); border:1px solid #ffffff14;
+  padding:18px 20px; border-radius:16px; font-size:16px; line-height:1.8; transition:.3s;
+  opacity:0; animation:reasonIn .5s ease forwards;}
+.reason:nth-child(2){animation-delay:.08s;} .reason:nth-child(3){animation-delay:.16s;}
+.reason:nth-child(4){animation-delay:.24s;} .reason:nth-child(5){animation-delay:.32s;}
+.reason:nth-child(6){animation-delay:.40s;} .reason:nth-child(7){animation-delay:.48s;}
+.reason:nth-child(8){animation-delay:.56s;}
+@keyframes reasonIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.reason:hover{transform:translateX(-6px) scale(1.01); border-color:var(--gold); background:linear-gradient(135deg,#ffffff2a,#ffffff10); box-shadow:0 10px 26px #00000055;}
+.reason .badge{flex:none; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2)); font-size:14px; box-shadow:0 0 14px #ff6fa588;}
+
+.letter{font-size:18px; line-height:2.25; color:var(--text);}
+.letter .sign{font-family:'Great Vibes',cursive; font-size:40px; color:var(--gold); text-align:left; margin-top:22px;
+  filter:drop-shadow(0 0 10px #ffd27a77);}
+
+.finale{text-align:center;}
+.finale .name{font-family:'Great Vibes',cursive; font-size:min(22vw,120px); color:var(--accent);
+  text-shadow:0 0 40px var(--accent2), 0 0 80px var(--accent2);}
+
+.next-btn{display:flex; align-items:center; justify-content:center; gap:10px; margin:28px auto 0;
+  padding:15px 38px; border-radius:30px; border:none; cursor:pointer; font-size:16px; font-weight:800;
+  color:#1a0f1f; background:linear-gradient(90deg,var(--gold),var(--accent)); box-shadow:0 8px 24px #ff6fa566;
+  transition:.25s;}
+.next-btn:hover{transform:translateY(-2px) scale(1.03); box-shadow:0 12px 30px #ff6fa588;}
+.next-btn:active{transform:translateY(0) scale(.98);}
+.next-btn .arrow{transition:.25s;}
+.next-btn:hover .arrow{transform:translateX(-5px);}
+
+footer{text-align:center; color:var(--muted); font-size:13px; padding:20px; opacity:.55; position:relative; z-index:1;}
+
+/* round 5: words, pull-to-reveal, birthday */
+.heart.word{font-family:'Cairo',sans-serif; font-weight:800; font-size:15px!important; color:var(--gold); white-space:nowrap; opacity:.55;}
+.pull-wrap{position:fixed; top:50%; left:0; transform:translateY(-50%); z-index:30;}
+.pull-heart{display:flex; flex-direction:column; align-items:center; gap:4px; cursor:grab; touch-action:none; user-select:none; padding:14px 10px;
+  transform:translateX(-18%); transition:transform .4s cubic-bezier(.22,1,.36,1); animation:pull-hint 2.4s ease-in-out infinite;}
+@keyframes pull-hint{0%,100%{transform:translateX(-18%);} 50%{transform:translateX(-6%);}}
+.pull-heart.dragging{animation:none;}
+.pull-heart.dragging{transition:none;}
+.pull-core{font-size:40px; color:var(--accent); filter:drop-shadow(0 0 16px var(--accent2)); animation:pull-pulse 1.6s ease-in-out infinite;}
+@keyframes pull-pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.12);}}
+.pull-label{opacity:1; background:linear-gradient(90deg,var(--accent),var(--accent2)); border:1px solid #ffffff33; color:#fff; font-size:12px; font-weight:800;
+  padding:5px 11px; border-radius:9px; white-space:nowrap; backdrop-filter:blur(6px); box-shadow:0 4px 16px #ff6fa577;}
+#pullReveal{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  pointer-events:none; opacity:0;}
+#pullReveal.show{animation:pullRevealAnim 1.8s ease forwards;}
+#pullReveal .big-love{font-family:'Great Vibes',cursive; font-size:min(22vw,130px); color:var(--accent); text-shadow:0 0 40px var(--accent2);}
+#pullReveal .big-heart{font-size:60px; margin-top:-10px;}
+@keyframes pullRevealAnim{0%{opacity:0; transform:scale(.7);} 15%{opacity:1; transform:scale(1);} 80%{opacity:1; transform:scale(1);} 100%{opacity:0; transform:scale(1.1);}}
+
+/* extra polish */
+body::after{content:""; position:fixed; inset:0; z-index:2; pointer-events:none;
+  box-shadow:inset 0 0 160px 40px #0a0510cc;}
+.card{transition:.35s transform,.35s box-shadow;}
+.card:hover{transform:translateY(-4px); box-shadow:0 20px 50px #00000080, inset 0 1px 0 #ffffff22;}
+h1.title{position:relative;}
+h1.title::after{content:"✦"; display:block; text-align:center; font-size:14px; color:var(--gold);
+  margin-top:-4px; opacity:.8; filter:drop-shadow(0 0 6px var(--gold));}
+.next-btn{position:relative; overflow:hidden;}
+.next-btn::before{content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+  background:linear-gradient(120deg,transparent,#ffffff66,transparent); transform:skewX(-20deg);
+  animation:shimmer 3.2s ease-in-out infinite;}
+@keyframes shimmer{0%{left:-60%;} 60%,100%{left:120%;}}
+.timeline .step::before{box-shadow:0 0 0 4px #140a1a, 0 0 10px var(--gold);}
+.letter p{text-shadow:0 1px 2px #00000044;}
+
+/* round 2 polish */
+h1.title{background-size:200% auto; animation:shine 5s linear infinite;}
+@keyframes shine{0%{background-position:0% center;} 100%{background-position:200% center;}}
+nav a{position:relative;}
+nav a::after{content:""; position:absolute; bottom:-13px; left:50%; width:0; height:2px;
+  background:var(--gold); transition:.25s; transform:translateX(-50%);}
+nav a.active::after{width:60%;}
+.card{animation:cardIn .6s cubic-bezier(.22,1,.36,1);}
+@keyframes cardIn{from{opacity:0; transform:translateY(18px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);}}
+.heart-icon{text-shadow:0 0 30px var(--accent2);}
+.finale .name{animation:glowPulse 2.4s ease-in-out infinite;}
+@keyframes glowPulse{0%,100%{filter:brightness(1);} 50%{filter:brightness(1.25);}}
+
+/* round 3 polish */
+.card{border:1px solid transparent; background-clip:padding-box; position:relative;}
+.card::after{content:""; position:absolute; inset:-1px; border-radius:23px; z-index:-1; padding:1px;
+  background:conic-gradient(from var(--ang,0deg), var(--accent), var(--gold), var(--accent2), var(--accent));
+  animation:spin 6s linear infinite; opacity:.55;}
+@keyframes spin{to{--ang:360deg;}}
+@property --ang{syntax:'<angle>'; inherits:false; initial-value:0deg;}
+.sparkle{position:absolute; border-radius:50%; background:#fff; pointer-events:none;
+  animation:twinkle ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0;} 50%{opacity:.9;}}
+.letter{position:relative;}
+.letter::before{content:"”"; position:absolute; top:-18px; right:6px; font-size:90px; font-family:Georgia,serif;
+  color:var(--gold); opacity:.25; line-height:1;}
+.finale{position:relative;}
+.confetti{position:absolute; font-size:20px; color:var(--accent); opacity:0; pointer-events:none;
+  animation:burst 1.4s ease-out forwards;}
+@keyframes burst{0%{opacity:1; transform:translate(0,0) scale(.6) rotate(0deg);}
+  100%{opacity:0; transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(300deg);}}
+
+/* creative round 4 */
+#wipe{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
+  pointer-events:none; opacity:0;}
+#wipe span{font-size:10px; color:var(--accent); transform:scale(0);}
+#wipe.go span{animation:wipeHeart .7s ease-out;}
+#wipe.go{animation:wipeFade .7s ease-out;}
+@keyframes wipeHeart{0%{transform:scale(0);} 35%{transform:scale(60);} 100%{transform:scale(90);}}
+@keyframes wipeFade{0%{opacity:0;} 25%{opacity:1;} 70%{opacity:1;} 100%{opacity:0;}}
+.card{transform-style:preserve-3d; will-change:transform;}
+.cursor-heart{position:fixed; z-index:40; pointer-events:none; color:var(--accent); font-size:14px;
+  animation:ch-fade .9s ease-out forwards;}
+@keyframes ch-fade{to{opacity:0; transform:translateY(-30px) scale(.6);}}
+.heart-icon{cursor:pointer;}
+.egg{position:absolute; left:50%; top:-6px; transform:translate(-50%,-100%); background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:#fff; padding:8px 16px; border-radius:14px; font-size:14px; font-weight:700; white-space:nowrap;
+  opacity:0; transition:.3s; box-shadow:0 8px 20px #00000066;}
+.egg.show{opacity:1; transform:translate(-50%,-130%);}
+</style>
+</head>
+<body>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div id="hearts"></div>
+<div id="wipe"><span>❤</span></div>
+<div class="pull-wrap"><div class="pull-heart" id="pullHeart"><div class="pull-core">❤</div><div class="pull-label">اسحبيني يا إيفانااا</div></div></div>
+<div id="pullReveal"><div class="big-love">بحبك</div><div class="big-heart">❤</div></div>
+
+<nav>
+  <a href="#home" data-p="home">الرئيسية</a>
+  <a href="#story" data-p="story">قصتنا</a>
+  <a href="#reasons" data-p="reasons">ليه بحبك</a>
+  <a href="#letter" data-p="letter">رسالتي ليكِ</a>
+  <a href="#finale" data-p="finale">إيفانا</a>
+</nav>
+<div class="progress" id="progress"></div>
+
+<main>
+
+  <section class="page" id="page-home">
+    <h1 class="title">Ivana</h1>
+    <p class="subtitle">🎂 عيد ميلاد سعيد يا إيفانا — 12/12 ❤ وكل يوم بحبك فيه أكتر من اللي قبله</p>
+    <div class="heart-icon" id="homeHeart" style="position:relative; display:inline-block; width:100%;">❤
+      <span class="egg" id="egg">بتحبيني بجد؟ أنا كده زيادة ❤</span>
+    </div>
+    <div class="card">
+      <p style="font-size:17px; line-height:2; text-align:center;">
+        الموقع ده صغير قد إيه ما كان، لكنه فيه حاجة من قلبي بجد.
+        كل صفحة هنا كتبتها وانا فاكرك، وكل كلمة فيها حقيقية مية بالمية.
+        تصفحي وخديكي وقتك ❤
+      </p>
+    </div>
+    <button class="next-btn" data-next="story">قصتنا <span class="arrow">←</span></button>
+  </section>
+
+  <section class="page" id="page-story">
+    <h1 class="title" style="font-size:min(10vw,46px);">قصتنا</h1>
+    <div class="card">
+      <div class="timeline">
+        <div class="step">
+          <h3>أول مرة</h3>
+          <p>أول مرة اتكلمنا، حسيت إن في حاجة مختلفة. مش عارف أوصفها بس حسيتها.</p>
+        </div>
+        <div class="step">
+          <h3>اللحظة اللي حسيت فيها بالحب</h3>
+          <p>فيه لحظة وانا بتكلم معاكِ حسيت إني مرتاح بجد، وإنك مش أي حد.</p>
+        </div>
+        <div class="step">
+          <h3>دلوقتي</h3>
+          <p>دلوقتي انتِ جزء أساسي من يومي، ومفيش يوم بيعدي من غير ما افكر فيكِ.</p>
+        </div>
+      </div>
+    </div>
+    <button class="next-btn" data-next="reasons">ليه بحبك <span class="arrow">←</span></button>
+  </section>
+
+  <section class="page" id="page-reasons">
+    <h1 class="title" style="font-size:min(10vw,46px);">ليه بحبك</h1>
+    <div class="card">
+      <p class="reasons-intro">أسباب كتير... دي شوية منها</p>
+      <div class="reasons">
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأن عنيكي بتقول كلام مكنتش محتاج حد يقوله.</span></div>
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأنك بتفهميني من غير ما أشرح كتير.</span></div>
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأنك طيبة، وده حاجة نادرة فعلاً.</span></div>
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأنك بتخليني حابب أبقى نسخة أحسن من نفسي.</span></div>
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأن مجرد التفكير فيكِ بيريحني وسط أي زحمة.</span></div>
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأنك بتسيبي طمأنينة مش بقيتها حاسس بيها عند حد غيركِ.</span></div>
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأنك بتحسي بيا حتى لما مش بقول حاجة.</span></div>
+        <div class="reason"><span class="badge">❤</span><span class="txt">لأن قربك حسيته بيت، مش مجرد حد بحبه.</span></div>
+      </div>
+    </div>
+    <button class="next-btn" data-next="letter">رسالتي ليكِ <span class="arrow">←</span></button>
+  </section>
+
+  <section class="page" id="page-letter">
+    <h1 class="title" style="font-size:min(10vw,46px);">رسالتي ليكِ</h1>
+    <div class="card letter">
+      <p>
+        إيفانا،<br><br>
+        مش عارف أبدأ منين، لأن اللي عايز أقوله أكبر من أي جملة بتكتبت. بس هحاول.
+        من أول ما دخلتِ حياتي، حاجة ما اتغيرت. بقيت باين فيها أوضح، وباين فيها كويس.
+        الدنيا بقت شكلها مختلف من وقت ما عرفتك.
+        <br><br>
+        إنتِ مش مجرد حد بحبه، إنتِ المكان اللي بروح له لما الدنيا تتعب. إنتِ الصوت اللي بيريحني وسط الزحمة،
+        والوجه اللي بافكر فيه قبل ما أنام وأول ما أصحى. مفيش يوم بيعدي من غير ما اسمعكِ جوا راسي،
+        ولو حتى ما قلتلكِ حاجة، قلبي بيقولها.
+        <br><br>
+        مهما حصل، عايزكِ تعرفي إني هكون جنبكِ، وإن حبي ليكِ مش مرتبط بظرف أو يوم كويس أو وحش،
+        هو حب ثابت وبيكبر كل ما الوقت بيعدي. مش حب بيتغير مع المزاج، هو حب بيترباى معاه.
+        لو الدنيا كلها وقفت ضدي، هكون مستني نفس الجانب اللي إنتِ فيه.
+        <br><br>
+        شكراً إنك موجودة. شكراً إنك إنتِ. شكراً إنك خليتي أشوف الحب شكله الحقيقي.
+        مهما كتبت، مش هقدر أوصف حبي ليكِ بالشكل الصحِ اللي حاسس بيه، بس اعرفي إن كل كلمة هنا صادقة مية بالمية.
+      </p>
+      <div class="sign">بحبك، دايماً</div>
+    </div>
+    <button class="next-btn" data-next="finale">إيفانا <span class="arrow">←</span></button>
+  </section>
+
+  <section class="page" id="page-finale">
+    <div class="finale">
+      <div class="name">Ivana ❤</div>
+      <p class="subtitle" style="margin-top:14px;">🎂 كل سنة وانتِ طيبة يا إيفانا — نهاية الصفحة، مش نهاية الحكاية</p>
+      <button class="next-btn" data-next="home">تاني من الأول <span class="arrow">←</span></button>
+    </div>
+  </section>
+
+</main>
+
+<footer>made with ❤ for Ivana</footer>
+
+<script>
+const heartsBox = document.getElementById('hearts');
+for(let i=0;i<30;i++){
+  const h = document.createElement('div');
+  const isWord = Math.random() < .3;
+  h.className = isWord ? 'heart word' : 'heart';
+  h.textContent = isWord ? 'بحبك' : (Math.random()>.5 ? '❤' : '♥');
+  h.style.left = Math.random()*100+'%';
+  if(!isWord) h.style.fontSize = (14+Math.random()*24)+'px';
+  h.style.animationDuration = (8+Math.random()*10)+'s';
+  h.style.animationDelay = (Math.random()*10)+'s';
+  heartsBox.appendChild(h);
+}
+for(let i=0;i<40;i++){
+  const s = document.createElement('div');
+  s.className='sparkle';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  const size = 1+Math.random()*2;
+  s.style.width = size+'px'; s.style.height = size+'px';
+  s.style.animationDuration = (2+Math.random()*3)+'s';
+  s.style.animationDelay = (Math.random()*4)+'s';
+  heartsBox.appendChild(s);
+}
+function burstConfetti(){
+  const host = document.querySelector('#page-finale .finale');
+  if(!host) return;
+  for(let i=0;i<18;i++){
+    const c = document.createElement('span');
+    c.className='confetti'; const r=Math.random(); c.textContent = r<.45?'❤':(r<.8?'✧':'🎂');
+    const angle = Math.random()*Math.PI*2, dist = 60+Math.random()*120;
+    c.style.setProperty('--dx', Math.cos(angle)*dist+'px');
+    c.style.setProperty('--dy', Math.sin(angle)*dist+'px');
+    c.style.left='50%'; c.style.top='30%';
+    c.style.color = Math.random()>.5 ? 'var(--gold)' : 'var(--accent)';
+    host.appendChild(c);
+    setTimeout(()=>c.remove(), 1500);
+  }
+}
+
+const pages = ['home','story','reasons','letter','finale'];
+const progressBox = document.getElementById('progress');
+pages.forEach(p=>{
+  const dot = document.createElement('span');
+  dot.dataset.p = p;
+  progressBox.appendChild(dot);
+});
+
+function route(){
+  let p = location.hash.replace('#','') || 'home';
+  if(!pages.includes(p)) p='home';
+  pages.forEach(name=>{
+    document.getElementById('page-'+name).classList.toggle('active', name===p);
+  });
+  document.querySelectorAll('nav a').forEach(a=>{
+    a.classList.toggle('active', a.dataset.p===p);
+  });
+  document.querySelectorAll('.progress span').forEach(d=>{
+    d.classList.toggle('active', d.dataset.p===p);
+  });
+  if(p==='finale') burstConfetti();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+window.addEventListener('hashchange', route);
+if(location.hash === '#home' || location.hash===''){ route(); } else { location.hash = 'home'; }
+
+document.querySelectorAll('.next-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ location.hash = btn.dataset.next; });
+});
+
+// heart wipe transition
+const wipeEl = document.getElementById('wipe');
+window.addEventListener('hashchange', ()=>{
+  wipeEl.classList.remove('go'); void wipeEl.offsetWidth; wipeEl.classList.add('go');
+  setTimeout(()=>wipeEl.classList.remove('go'), 720);
+});
+
+// 3d tilt on cards (desktop only)
+if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - .5, py = (e.clientY - r.top)/r.height - .5;
+      card.style.transform = `perspective(700px) rotateY(${px*6}deg) rotateX(${-py*6}deg) translateY(-2px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+  });
+  let lastHeart = 0;
+  document.addEventListener('mousemove', e=>{
+    const now = Date.now();
+    if(now - lastHeart < 90) return;
+    lastHeart = now;
+    const ch = document.createElement('div');
+    ch.className='cursor-heart'; ch.textContent='❤';
+    ch.style.left = (e.clientX-6)+'px'; ch.style.top = (e.clientY-6)+'px';
+    document.body.appendChild(ch);
+    setTimeout(()=>ch.remove(), 900);
+  });
+}
+
+// easter egg
+const homeHeart = document.getElementById('homeHeart');
+if(homeHeart){
+  homeHeart.addEventListener('click', ()=>{
+    const egg = document.getElementById('egg');
+    egg.classList.add('show');
+    setTimeout(()=>egg.classList.remove('show'), 2200);
+  });
+}
+
+// pull-to-reveal heart
+const pullHeart = document.getElementById('pullHeart');
+const pullReveal = document.getElementById('pullReveal');
+let pDragging = false, pStartX = 0, pDx = 0;
+function setPullPos(dx){ pullHeart.style.transform = `translateX(calc(-18% + ${dx}px))`; pullHeart.style.animation='none'; }
+pullHeart.addEventListener('pointerdown', e=>{
+  pDragging = true; pStartX = e.clientX; pullHeart.classList.add('dragging');
+  pullHeart.setPointerCapture(e.pointerId);
+});
+pullHeart.addEventListener('pointermove', e=>{
+  if(!pDragging) return;
+  pDx = Math.max(0, e.clientX - pStartX);
+  setPullPos(pDx);
+});
+function endPull(){
+  if(!pDragging) return;
+  pDragging = false; pullHeart.classList.remove('dragging');
+  if(pDx > 90){
+    pullReveal.classList.remove('show'); void pullReveal.offsetWidth; pullReveal.classList.add('show');
+  }
+  pullHeart.style.transform=''; pullHeart.style.animation=''; pDx = 0;
+}
+pullHeart.addEventListener('pointerup', endPull);
+pullHeart.addEventListener('pointercancel', endPull);
+</script>
+</body>
+</html>
